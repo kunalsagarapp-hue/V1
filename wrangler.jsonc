@@ -1,0 +1,22 @@
+{
+  "name": "varkyro",
+  "main": "cloudflare/web-worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/oauth/*",
+      "/.well-known/*",
+      "/mcp",
+      "/mcp/health",
+      "/auth/*",
+      "/unsubscribe"
+    ]
+  },
+  "vars": {
+    "BACKEND_ORIGIN": "https://varkyro-f9tq.onrender.com"
+  }
+}

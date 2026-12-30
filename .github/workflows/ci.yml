@@ -1,0 +1,188 @@
+name: VARKYRO CI/CD Release Gate
+
+on:
+  push:
+    branches: [main, master, staging]
+  pull_request:
+    branches: [main, master, staging]
+
+concurrency:
+  group: varkyro-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-audit:
+    name: Typecheck, Lint & Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun 1.4.5
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Security dependency audit
+        run: bun audit
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: ESLint check
+        run: npm run lint
+
+  backend-integration-and-security-tests:
+    name: Main, Auth, Security & Payment Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun 1.4.5
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Run full backend & regression test suite
+        run: npm run test
+
+      - name: Run authentication storage & security suite
+        run: npx tsx --test tests/auth-storage-security-architecture.test.ts tests/auth-regressions.test.ts tests/native-auth-mailboxes.test.ts
+
+      - name: Run payment & webhook security suite
+        run: npx tsx --test tests/production-validation.test.ts tests/webhook-signatures-and-inquiries.test.ts tests/round2-fixes.test.ts
+
+  sdk-tests:
+    name: SDK Tests (Node, JS, Python, Go)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Go 1.23
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Setup Bun 1.4.5
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Run Node.js SDK tests
+        run: npx tsx --test sdks/node/tests/*.test.ts
+
+      - name: Run JavaScript SDK tests
+        run: node --test sdks/javascript/tests/*.test.mjs
+
+      - name: Run Python SDK tests
+        run: PYTHONPATH=sdks/python/src python3 -m unittest discover -s sdks/python/tests -v
+
+      - name: Validate Go SDK compilation
+        if: hashFiles('sdks/go/go.mod') != ''
+        working-directory: sdks/go
+        run: go vet ./... && go test ./...
+
+  migration-validation:
+    name: Database Migration Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate migration numbering, non-empty SQL, and security rules
+        run: |
+          set -euo pipefail
+          ls -1 supabase/migrations/[0-9][0-9][0-9]_*.sql | sort > /tmp/migs.txt
+          count=$(wc -l < /tmp/migs.txt)
+          test "$count" -ge 21
+          test -s supabase/migrations/017_auth_session_rotation_and_security.sql
+          test -s supabase/migrations/020_durable_runtime_parity_and_fcm.sql
+          test -s supabase/migrations/021_real_pg_connections_and_full_hydration.sql
+          grep -q "ENABLE ROW LEVEL SECURITY" supabase/migrations/017_auth_session_rotation_and_security.sql
+          grep -q "refresh_token_hash" supabase/migrations/017_auth_session_rotation_and_security.sql
+          grep -q "ENABLE ROW LEVEL SECURITY" supabase/migrations/021_real_pg_connections_and_full_hydration.sql
+          grep -q "encrypted_connection_uri" supabase/migrations/021_real_pg_connections_and_full_hydration.sql
+          echo "Validated $count numbered SQL migrations."
+
+  build-and-artifact-validation:
+    name: Production Build & Artifact Check
+    needs: [quality-and-audit, backend-integration-and-security-tests, sdk-tests, migration-validation]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun 1.4.5
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Build production frontend
+        run: bun run build
+
+      - name: Validate Railway single-service deployment & built dist artifacts
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          test -f Dockerfile
+          test -f railway.toml
+          test -f .dockerignore
+          test -f .bun-version
+          test -f .node-version
+          test -f bun.lock
+          test -f .env.example
+          test ! -f .env
+          grep -q 'builder = "DOCKERFILE"' railway.toml
+          grep -q 'healthcheckPath = "/api/health"' railway.toml
+          grep -q 'API_ONLY = "false"' railway.toml
+          grep -q 'REQUIRE_SUPABASE = "true"' railway.toml
+          grep -q "bun install --frozen-lockfile" Dockerfile
+          grep -q "bun run build" Dockerfile
+          grep -q "USER bun" Dockerfile
+          echo "Validated single-service Railway (Dockerfile + railway.toml) and built dist artifacts."
+
+      - name: Upload production dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: varkyro-web-dist
+          path: dist/
+          retention-days: 7

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="VARKYRO Trust Center Production Preview">
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+
+  <!-- Light Enterprise Top Bar -->
+  <rect x="0" y="0" width="1280" height="64" fill="#FFFFFF"/>
+  <line x1="0" y1="64" x2="1280" y2="64" stroke="#E2E8F0"/>
+  <g transform="translate(88,18)">
+    <path d="M6.5 6H13.4L20.4 23.4L24.4 13.4H27.4L21 27H15L6.5 6Z" fill="#0F172A" transform="scale(0.84)"/>
+    <text x="32" y="19" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600">VARKYRO</text>
+  </g>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#475569" text-anchor="middle">
+    <text x="500" y="37">About</text>
+    <text x="572" y="37">Founder</text>
+    <text x="646" y="37">Partner</text>
+    <text x="722" y="37">CO Team</text>
+    <text x="798" y="37">Security</text>
+  </g>
+  <rect x="1084" y="16" width="108" height="32" rx="6" fill="#0F172A"/>
+  <text x="1138" y="36" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Create Account</text>
+
+  <!-- Title -->
+  <text x="88" y="118" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Governance &amp; Transparency</text>
+  <text x="88" y="166" fill="#0F172A" font-family="Georgia, 'Cormorant Garamond', serif" font-size="48" letter-spacing="-0.02em">Trust Center</text>
+  <text x="88" y="194" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="14.5">Factual public records covering VARKYRO ownership, project partner separation, verified controls, and disclosure.</text>
+
+  <!-- Executive 4-Col Strip -->
+  <rect x="88" y="218" width="1104" height="82" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <line x1="364" y1="218" x2="364" y2="300" stroke="#E2E8F0"/>
+  <line x1="640" y1="218" x2="640" y2="300" stroke="#E2E8F0"/>
+  <line x1="916" y1="218" x2="916" y2="300" stroke="#E2E8F0"/>
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="114" y="244" fill="#64748B" font-size="11">Product &amp; Brand</text>
+    <text x="114" y="268" fill="#0F172A" font-size="16" font-weight="600">VARKYRO</text>
+    <text x="114" y="286" fill="#64748B" font-size="11.5">Email infrastructure platform</text>
+
+    <text x="390" y="244" fill="#64748B" font-size="11">Founder &amp; Owner</text>
+    <text x="390" y="268" fill="#0F172A" font-size="16" font-weight="600">Kunal Sagar</text>
+    <text x="390" y="286" fill="#64748B" font-size="11.5">Founder &amp; CEO</text>
+
+    <text x="666" y="244" fill="#64748B" font-size="11">Official Project Partner</text>
+    <text x="666" y="268" fill="#0F172A" font-size="16" font-weight="600">Kuer Company</text>
+    <text x="666" y="286" fill="#64748B" font-size="11.5">United States of America</text>
+
+    <text x="942" y="244" fill="#64748B" font-size="11">Partner-Company Team</text>
+    <text x="942" y="268" fill="#0F172A" font-size="16" font-weight="600">CO Team</text>
+    <text x="942" y="286" fill="#64748B" font-size="11.5">Separated from VARKYRO staff</text>
+  </g>
+
+  <!-- About VARKYRO Card -->
+  <rect x="88" y="324" width="1104" height="206" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="88" y="324" width="1104" height="60" rx="12" fill="#F8FAFC"/>
+  <rect x="88" y="368" width="1104" height="16" fill="#F8FAFC"/>
+  <line x1="88" y1="384" x2="1192" y2="384" stroke="#E2E8F0"/>
+  <text x="114" y="349" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">About VARKYRO</text>
+  <text x="114" y="372" fill="#0F172A" font-family="Georgia, 'Cormorant Garamond', serif" font-size="24">Unified Email Infrastructure Built for Production</text>
+  <text x="1166" y="360" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="end">Founded in Uttar Pradesh, India</text>
+
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#475569">
+    <text x="114" y="420">Independent email, authentication, domain verification, and workflow platform founded and owned</text>
+    <text x="114" y="440">by <tspan fill="#0F172A" font-weight="600">Kunal Sagar</tspan>. Runs as a single-service Railway deployment backed solely by Supabase</text>
+    <text x="114" y="460">PostgreSQL across additive migrations <tspan font-family="ui-monospace, monospace" fill="#0F172A" font-size="12">001–021</tspan>.</text>
+    <text x="114" y="498" fill="#0F172A" font-size="12" font-weight="600">Runtime Model</text>
+    <text x="114" y="514" fill="#64748B" font-size="11.5">Unified Railway service + Bun</text>
+    <text x="364" y="498" fill="#0F172A" font-size="12" font-weight="600">Primary Database</text>
+    <text x="364" y="514" fill="#64748B" font-size="11.5">Supabase PostgreSQL · 001–021</text>
+  </g>
+
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="756" y="402" width="32" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="765" y="411" width="14" height="14" rx="2" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="802" y="415" fill="#0F172A" font-size="12.5" font-weight="600">Unified Architecture</text>
+    <text x="802" y="432" fill="#64748B" font-size="11.5">Frontend, API, webhooks &amp; worker in one service</text>
+
+    <rect x="756" y="446" width="32" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="765" y="455" width="14" height="14" rx="2" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="802" y="459" fill="#0F172A" font-size="12.5" font-weight="600">Transparent Identity</text>
+    <text x="802" y="476" fill="#64748B" font-size="11.5">VARKYRO, Founder, Kuer Company &amp; CO Team</text>
+
+    <rect x="756" y="490" width="32" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="765" y="499" width="14" height="14" rx="2" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="802" y="503" fill="#0F172A" font-size="12.5" font-weight="600">Production Accountability</text>
+    <text x="802" y="520" fill="#64748B" font-size="11.5">No fabricated certifications or fake SLAs</text>
+  </g>
+
+  <!-- Verified Controls Strip -->
+  <rect x="88" y="554" width="1104" height="122" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <line x1="364" y1="554" x2="364" y2="676" stroke="#E2E8F0"/>
+  <line x1="640" y1="554" x2="640" y2="676" stroke="#E2E8F0"/>
+  <line x1="916" y1="554" x2="916" y2="676" stroke="#E2E8F0"/>
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="114" y="590" fill="#0F172A" font-size="13.5" font-weight="600">Auth &amp; Cryptography</text>
+    <text x="114" y="614" fill="#475569" font-size="12">Argon2id / scrypt passwords, TOTP 2FA,</text>
+    <text x="114" y="632" fill="#475569" font-size="12">AES-256-GCM encrypted DKIM keys.</text>
+
+    <text x="390" y="590" fill="#0F172A" font-size="13.5" font-weight="600">Multi-Provider Dispatch</text>
+    <text x="390" y="614" fill="#475569" font-size="12">SMTP primary plus Resend, Brevo,</text>
+    <text x="390" y="632" fill="#475569" font-size="12">SES, SendGrid, Mailgun &amp; Postmark.</text>
+
+    <text x="666" y="590" fill="#0F172A" font-size="13.5" font-weight="600">Durable Persistence</text>
+    <text x="666" y="614" fill="#475569" font-size="12">Supabase PostgreSQL 001–021,</text>
+    <text x="666" y="632" fill="#475569" font-size="12">fail-closed REQUIRE_SUPABASE=true.</text>
+
+    <text x="942" y="590" fill="#0F172A" font-size="13.5" font-weight="600">Verification &amp; Guardrails</text>
+    <text x="942" y="614" fill="#475569" font-size="12">HMAC webhooks, Svix checks,</text>
+    <text x="942" y="632" fill="#475569" font-size="12">CSRF origin rules &amp; rate limiting.</text>
+  </g>
+</svg>

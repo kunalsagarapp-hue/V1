@@ -1,0 +1,9 @@
+{
+  "name": "varkyro-example-express",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@varkyro/node": "file:../../sdks/node",
+    "express": "^4.21.2"
+  }
+}

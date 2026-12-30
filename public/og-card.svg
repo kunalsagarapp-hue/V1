@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#040405"/>
+  <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#040405" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="32" stroke="rgba(255,255,255,0.14)" fill="#08080A"/>
+  <rect x="548" y="138" width="104" height="104" rx="24" fill="#FFFFFF"/>
+  <path d="M573 160H593L614 214L626 184H636L616 226H598L573 160Z" fill="#09090B"/>
+  <text x="600" y="318" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="60" font-weight="500">Varkyro</text>
+  <text x="600" y="376" text-anchor="middle" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="26">Global SaaS Orchestration Powered by MMD Core</text>
+  <text x="600" y="438" text-anchor="middle" fill="#71717A" font-family="monospace" font-size="20">Email Engine · OTP · Domain DNS · API Platform · Analytics · Automation</text>
+  <text x="600" y="514" text-anchor="middle" fill="#E4E4E7" font-family="monospace" font-size="20">https://varkyro.com</text>
+</svg>

@@ -1,0 +1,38 @@
+# Netlify configuration for Varkyro FRONTEND SPA ONLY.
+# Do NOT treat Netlify as a replacement for the Varkyro backend API, SMTP server,
+# PostgreSQL database, or background workers. Host those on Render (render.yaml) or a self-hosted VPS
+# and point VITE_API_BASE_URL to your deployed backend origin.
+
+[build]
+  command = "bun install --frozen-lockfile && bun run build:client"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  BUN_VERSION = "1.4.5"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Pragma = "no-cache"
+    Expires = "0"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

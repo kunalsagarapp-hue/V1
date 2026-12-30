@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /account
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://varkyro.com/sitemap.xml

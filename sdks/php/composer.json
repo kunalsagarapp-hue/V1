@@ -1,0 +1,16 @@
+{
+  "name": "varkyro/varkyro-php",
+  "description": "Official Varkyro Email API v1 PHP SDK (cURL + HMAC-SHA256 webhook verification)",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Varkyro\\": "src/"
+    }
+  }
+}

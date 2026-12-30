@@ -1,0 +1,42 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+Varkyro incorporates open-source components governed by their respective licenses.
+Each license listed below corresponds to packages declared in package.json.
+
+================================================================================
+APACHE LICENSE, VERSION 2.0
+================================================================================
+- @google/genai (Apache-2.0)
+- typescript (Apache-2.0)
+
+================================================================================
+MIT LICENSE
+================================================================================
+- @tailwindcss/vite (MIT)
+- @types/express (MIT)
+- @types/node (MIT)
+- @types/react (MIT)
+- @types/react-dom (MIT)
+- @types/three (MIT)
+- @vitejs/plugin-react (MIT)
+- autoprefixer (MIT)
+- esbuild (MIT)
+- eslint (MIT)
+- express (MIT)
+- motion (MIT)
+- react (MIT)
+- react-dom (MIT)
+- tailwindcss (MIT)
+- three (MIT)
+- tsx (MIT)
+- vite (MIT)
+
+================================================================================
+ISC LICENSE
+================================================================================
+- lucide-react (ISC)
+
+================================================================================
+BSD-2-CLAUSE LICENSE
+================================================================================
+- dotenv (BSD-2-Clause)

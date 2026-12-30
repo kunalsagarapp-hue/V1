@@ -1,0 +1,18 @@
+# ============================================================================
+# VARKYRO EMAIL — Optional Cloudflare Worker Edge Execution Adapter (EXAMPLE)
+#
+# NOT required for initial deployment.
+# By default, Edge Functions run inside the isolated `node:vm` sandbox on the
+# Render backend at zero extra cost. Only deploy this Worker if you want
+# distributed edge execution and verify Cloudflare Workers Free-tier limits
+# (100,000 requests/day, 10 ms CPU/request on Free plan).
+# ============================================================================
+
+name = "varkyro-edge-runner"
+compatibility_date = "2025-12-01"
+
+[vars]
+ENVIRONMENT = "production"
+
+# Bind your secret via: wrangler secret put VARKYRO_EDGE_SHARED_SECRET
+# Never commit secret values here.

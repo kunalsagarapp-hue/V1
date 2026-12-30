@@ -1,0 +1,6 @@
+{
+  "name": "Varkyro",
+  "description": "Global SaaS orchestration platform powered by MMD Core — unified email, OTP, domain verification, APIs, analytics, and automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

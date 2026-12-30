@@ -1,0 +1,90 @@
+# ============================================================================
+# VARKYRO EMAIL — Zero-Cost Initial Unified Render Blueprint (EXAMPLE ONLY)
+#
+# DO NOT overwrite `render.yaml` (which holds the production starter-plan spec).
+# This blueprint deploys ONE unified Render Web Service running:
+#   - React frontend (built into dist/)
+#   - Main Express backend & Email/Database APIs
+#   - Remote MCP Server (/mcp) + OAuth 2.1 PKCE (/oauth/*)
+#   - Realtime SSE Gateway & Backup Orchestration
+#
+# HONEST FREE-TIER LIMITATIONS (Render Free):
+#   - Spins down after 15 minutes of inactivity (~30–60s cold start).
+#   - Ephemeral filesystem (use Supabase PostgreSQL + optional R2 for durability).
+#   - No always-on background worker SLA or guaranteed uptime.
+#   - Do NOT auto-upgrade; owner explicitly chooses paid Starter when ready.
+# ============================================================================
+
+services:
+  - type: web
+    name: varkyro-unified-free
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: false
+    buildCommand: bun install --frozen-lockfile && bun run build:client
+    startCommand: API_ONLY=false NODE_ENV=production bun server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: BUN_VERSION
+        value: "1.4.5"
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: API_ONLY
+        value: "false"
+      - key: APP_URL
+        value: https://varkyro.com
+      - key: FRONTEND_URL
+        value: https://varkyro.com
+      - key: ALLOWED_ORIGINS
+        value: https://varkyro.com,https://www.varkyro.com
+      - key: AUTH_ENCRYPTION_KEY
+        generateValue: true
+      - key: API_SIGNING_SECRET
+        generateValue: true
+      - key: WEBHOOK_SIGNING_SECRET
+        generateValue: true
+      - key: DKIM_ENCRYPTION_KEY
+        generateValue: true
+      - key: UNSUBSCRIBE_SECRET
+        generateValue: true
+      # Existing PostgreSQL (Supabase as database ONLY — VARKYRO keeps its own auth)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: REQUIRE_SUPABASE
+        value: "false"
+      # Optional Cloudflare R2 object storage (Free tier if available — never required)
+      - key: R2_ENDPOINT
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      # Optional Email Transport (SMTP / Resend / Brevo)
+      - key: EMAIL_PROVIDER
+        value: auto
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      # Optional External Cloudflare Worker Edge Runtime
+      - key: CLOUDFLARE_WORKER_URL
+        sync: false
+      - key: CLOUDFLARE_WORKER_SHARED_SECRET
+        sync: false

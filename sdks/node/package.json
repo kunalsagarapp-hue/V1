@@ -1,0 +1,14 @@
+{
+  "name": "@varkyro/node",
+  "version": "1.0.0",
+  "description": "Official Node.js SDK for Varkyro MMD Core Transactional Email & Infrastructure Platform",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "keywords": ["varkyro", "email", "transactional", "otp", "domains", "webhooks"],
+  "author": "Varkyro Team",
+  "license": "MIT"
+}

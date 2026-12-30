@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "varkyro"
+version = "1.0.0"
+description = "Official Python SDK for Varkyro MMD Core Transactional Email & Infrastructure Platform"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "urllib3>=1.26.0"
+]

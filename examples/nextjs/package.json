@@ -1,0 +1,13 @@
+{
+  "name": "varkyro-example-nextjs",
+  "private": true,
+  "scripts": {
+    "dev": "next dev"
+  },
+  "dependencies": {
+    "@varkyro/node": "file:../../sdks/node",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

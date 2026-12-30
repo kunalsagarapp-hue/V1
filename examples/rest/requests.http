@@ -1,0 +1,54 @@
+@baseUrl = http://127.0.0.1:3000
+@apiKey = {{$dotenv VARKYRO_API_KEY}}
+
+### 1. Health Check
+GET {{baseUrl}}/api/health
+
+### 2. Send Transactional Email with CC, Reply-To & Strict Region Pinning
+POST {{baseUrl}}/api/v1/emails
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "from": "ops@yourdomain.com",
+  "to": "recipient@example.com",
+  "cc": ["audit@yourdomain.com"],
+  "replyTo": "support@yourdomain.com",
+  "subject": "Varkyro REST Dispatch",
+  "html": "<p>Transactional email with regional pinning and reply-to header.</p>",
+  "region": "eu-west-1",
+  "strictResidency": true
+}
+
+### 3. Scan Domain Health (Live DNS SPF/DKIM/DMARC/MX/Edge Audit)
+POST {{baseUrl}}/api/v1/domain-health/scan
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "domain": "varkyro.com",
+  "region": "ap-south-1"
+}
+
+### 4. Fetch Domain Health History
+GET {{baseUrl}}/api/v1/domain-health/history?domain=varkyro.com
+Authorization: Bearer {{apiKey}}
+
+### 5. Preview Template Variables
+POST {{baseUrl}}/api/v1/templates/welcome-onboarding/preview
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "variables": {
+    "firstName": "Aarav"
+  }
+}
+
+### 6. List API Request Telemetry
+GET {{baseUrl}}/api/v1/requests?limit=15
+Authorization: Bearer {{apiKey}}
+
+### 7. List Sanitized Webhook Events
+GET {{baseUrl}}/api/v1/webhooks/events?limit=20
+Authorization: Bearer {{apiKey}}

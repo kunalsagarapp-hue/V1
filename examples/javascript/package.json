@@ -1,0 +1,8 @@
+{
+  "name": "varkyro-example-javascript",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@varkyro/sdk": "file:../../sdks/javascript"
+  }
+}

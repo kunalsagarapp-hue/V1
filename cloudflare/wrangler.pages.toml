@@ -1,0 +1,21 @@
+# =========================================================
+# Varkyro Primary Frontend — Cloudflare Pages Configuration
+# =========================================================
+# Build Command: bun install --frozen-lockfile && bun run build:client
+# Build Output Directory: dist
+# SPA Fallback: public/_redirects (copied automatically to dist/_redirects)
+#
+# SECURITY BOUNDARY:
+# NEVER place server secrets here or in VITE_* build variables
+# (SUPABASE_SERVICE_ROLE_KEY, R2_SECRET_ACCESS_KEY, FIREBASE_PRIVATE_KEY,
+# GEMINI_API_KEY, AUTH_ENCRYPTION_KEY, etc. belong ONLY on the Render backend).
+
+name = "varkyro-web"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "./dist"
+
+[vars]
+NODE_VERSION = "22"
+BUN_VERSION = "1.4.5"
+VITE_APP_URL = "https://varkyro.com"
+VITE_API_BASE_URL = "https://api.varkyro.com"

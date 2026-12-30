@@ -1,0 +1,8 @@
+{
+  "name": "varkyro-example-node",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@varkyro/node": "file:../../sdks/node"
+  }
+}
